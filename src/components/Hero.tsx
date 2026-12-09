@@ -50,7 +50,16 @@ export function Hero() {
             <a href={profile.resumeUrl} download className={outlineButton}>
               <span className="flex items-center gap-2.5">
                 <FileText className="size-4" aria-hidden />
-                ดาวน์โหลดเรซูเม่ (PDF)
+                เรซูเม่ภาษาไทย (PDF)
+              </span>
+              <Download className="size-3.5 text-muted transition-transform group-hover:translate-y-0.5" aria-hidden />
+            </a>
+          ) : null}
+          {profile.resumeUrlEn ? (
+            <a href={profile.resumeUrlEn} download className={outlineButton}>
+              <span className="flex items-center gap-2.5">
+                <FileText className="size-4" aria-hidden />
+                Resume in English (PDF)
               </span>
               <Download className="size-3.5 text-muted transition-transform group-hover:translate-y-0.5" aria-hidden />
             </a>
