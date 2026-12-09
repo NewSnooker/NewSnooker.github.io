@@ -48,6 +48,11 @@ const channels: Channel[] = [
   },
 ];
 
+const resumes = [
+  ...(profile.resumeUrl ? [{ href: profile.resumeUrl, label: "เรซูเม่", text: "ดาวน์โหลดเรซูเม่ภาษาไทย (PDF)" }] : []),
+  ...(profile.resumeUrlEn ? [{ href: profile.resumeUrlEn, label: "Resume", text: "Download Resume in English (PDF)" }] : []),
+];
+
 export function Contact() {
   return (
     <section id="contact" className="band band-contact py-14">
@@ -104,11 +109,10 @@ export function Contact() {
               </a>
             </li>
           ))}
-          {profile.resumeUrl ? (
-            // Spans both columns when it would otherwise sit alone on the last row.
-            <li className={channels.length % 2 === 0 ? "sm:col-span-2" : undefined}>
+          {resumes.map((resume) => (
+            <li key={resume.href}>
               <a
-                href={profile.resumeUrl}
+                href={resume.href}
                 download
                 className="group flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 dark:bg-surface-2 transition-colors hover:border-faint"
               >
@@ -116,12 +120,12 @@ export function Contact() {
                   <Download className="size-4" aria-hidden />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13px] text-muted">เรซูเม่</span>
-                  <span className="block truncate text-[16px]">ดาวน์โหลดเรซูเม่ (PDF)</span>
+                  <span className="block text-[13px] text-muted">{resume.label}</span>
+                  <span className="block truncate text-[16px]">{resume.text}</span>
                 </span>
               </a>
             </li>
-          ) : null}
+          ))}
         </ul>
       </div>
     </section>

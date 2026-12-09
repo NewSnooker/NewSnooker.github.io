@@ -15,6 +15,8 @@ export const profile = {
   line: "https://line.me/ti/p/jB78Xf2IQt" as string | undefined,
   // PDF under public/. Remove (set to undefined) to hide the download buttons.
   resumeUrl: "/resume/Resume_Phanuwat_Mathito.pdf" as string | undefined,
+  // English version of the resume. Remove (set to undefined) to hide its button.
+  resumeUrlEn: "/resume/Resume_Phanuwat_Mathito_EN.pdf" as string | undefined,
   photo: "/images/profile.jpg",
 };
 
